@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Massa Pizzaria — Forno a Lenha desde 2004</title>
+    <link rel="icon" type="image/png"
+        href="https://scontent.xx.fbcdn.net/v/t1.15752-9/655154047_26729228173355407_5722860766628803973_n.png?stp=dst-png_s960x960&_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=zeHH_IEODNkQ7kNvwG19AHV&_nc_oc=AdqQL--1XezWaG5DcXYKTTNhmaHKf15iREe0xPOFqovHyw3NjcCwC1fO37KVe-f4eV5paNo3k1reg8WtC_O1XVtY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD4wHnSTJTIdVnbt9oBZfjNn5ovgElb9SHjp713Ig233Lv4g&oe=69ECF88A" />
+
+    <meta name="description"
+        content="Pizzaria artesanal com massa madre, forno a lenha e ingredientes selecionados. Peça agora pelo WhatsApp.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-inner">
+                <a href="index.html" class="navbar-logo">
+                    <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/655154047_26729228173355407_5722860766628803973_n.png?stp=dst-png_s960x960&_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=zeHH_IEODNkQ7kNvwG19AHV&_nc_oc=AdqQL--1XezWaG5DcXYKTTNhmaHKf15iREe0xPOFqovHyw3NjcCwC1fO37KVe-f4eV5paNo3k1reg8WtC_O1XVtY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD4wHnSTJTIdVnbt9oBZfjNn5ovgElb9SHjp713Ig233Lv4g&oe=69ECF88A"
+                        alt="Logo Bella Massa" class="logo-img">
+                </a>
+
+                <nav>
+                    <ul class="navbar-nav">
+                        <li><a href="index.html" class="active">Início</a></li>
+                        <li><a href="cardapio.html">Cardápio</a></li>
+                        <li><a href="sobre.html">Nossa História</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </nav>
+
+                <div class="navbar-actions">
+                    <a href="checkout.html" class="cart-btn">
+                        <i class="fa-solid fa-shopping-basket"></i>
+                        <span class="hidden-mobile">Carrinho</span>
+                        <span class="cart-badge" id="cart-count" style="display:none">0</span>
+                    </a>
+                    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <nav class="mobile-menu" id="mobile-menu">
+        <a href="index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="sobre.html">Nossa História</a>
+        <a href="contato.html">Contato</a>
+        <a href="checkout.html"><i class="fa-solid fa-shopping-basket"></i> Carrinho</a>
+    </nav>
+
+    <main>
+        <!-- ── HERO ── -->
+        <section class="hero">
+            <div class="hero-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=2070&auto=format&fit=crop')">
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-eyebrow">Forno a Lenha · Massa Madre · Napoli</span>
+                    <h1 class="hero-title">
+                        A Pizza
+                        <span>de Verdade</span>
+                    </h1>
+                    <p class="hero-subtitle font-lora">
+                        Massa fermentada por 48 horas, ingredientes selecionados e assada no forno a lenha. Uma
+                        experiência que você não vai esquecer.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="cardapio.html" class="btn-primary">
+                            <i class="fa-solid fa-utensils"></i> Ver Cardápio
+                        </a>
+                        <a href="contato.html" class="btn-secondary">
+                            <i class="fa-brands fa-whatsapp"></i> Fazer Pedido
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── STATS BAR ── -->
+        <div class="stats-bar">
+            <div class="container">
+                <div class="stats-inner">
+                    <div class="stat-item">
+                        <span class="stat-num">20+</span>
+                        <span class="stat-label">Anos de Tradição</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">48h</span>
+                        <span class="stat-label">Fermentação da Massa</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">450°</span>
+                        <span class="stat-label">Forno a Lenha</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">30+</span>
+                        <span class="stat-label">Opções no Cardápio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── DESTAQUES DO CARDÁPIO ── -->
+        <section class="highlight-band">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">✦ Mais Pedidas</span>
+                    <h2 class="section-title">Nossas Favoritas</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="highlight-grid">
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Marguerita Clássica</span>
+                            <span class="hcard-price">R$ 55,00</span>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Pepperoni Premium</span>
+                            <span class="hcard-price">R$ 62,00</span>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Quatro Queijos</span>
+                            <span class="hcard-price">R$ 65,00</span>
+                        </div>
+                    </div>
+                    <!-- NOVOS DESTAQUES -->
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Calabresa Clássica</span>
+                            <span class="hcard-price">R$ 50,00</span>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Portuguesa Especial</span>
+                            <span class="hcard-price">R$ 60,00</span>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Morango com Nutella</span>
+                            <span class="hcard-price">R$ 55,00</span>
+                        </div>
+                    </div>
+                    <!-- NOVOS DESTAQUES SOLICITADOS -->
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1555072956-7758afb20e8f?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Cogumelos Trufados</span>
+                            <span class="hcard-price">R$ 75,00</span>
+                        </div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="hcard-bg"
+                            style="background-image: url('https://images.unsplash.com/photo-1541014741259-de529411b96a?q=80&w=800&auto=format&fit=crop')">
+                        </div>
+                        <div class="highlight-card-overlay">
+                            <span class="hcard-name">Parma e Rúcula</span>
+                            <span class="hcard-price">R$ 72,00</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top: 40px;">
+                    <a href="cardapio.html" class="btn-primary">
+                        Ver Cardápio Completo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── DIFERENCIAIS ── -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">✦ Nossos Diferenciais</span>
+                    <h2 class="section-title">Por Que a Bella Massa?</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                        <h3 class="feature-title">Forno a Lenha</h3>
+                        <p class="feature-desc">Temperatura de 450°C para aquela borda dourada e o sabor defumado único
+                            que separara o real do comum.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h3 class="feature-title">Massa Madre</h3>
+                        <p class="feature-desc">Fermentação natural de 48 horas. A base leve, aerada e cheia de sabor
+                            que respeita seu corpo e o seu paladar.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-medal"></i></div>
+                        <h3 class="feature-title">Ingredientes Nobres</h3>
+                        <p class="feature-desc">Tomates San Marzano, mozzarella de búfala fresca e azeite extra-virgem
+                            importado. Cada detalhe importa.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h3 class="feature-title">Entrega Rápida</h3>
+                        <p class="feature-desc">Pedido direto pelo WhatsApp. Sem complicação, sem taxas absurdas. Pizza
+                            quentinha na sua porta em até 40min.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── STORIA SPLIT ── -->
+        <section class="story-section">
+            <div class="story-image"
+                style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1500&auto=format&fit=crop')">
+            </div>
+            <div class="story-content">
+                <span class="section-tag">✦ Desde 2004</span>
+                <h2>Duas Décadas de Paixão</h2>
+                <p>
+                    A Bella Massa nasceu de uma paixão familiar pelas tradições de Napoli. Não buscamos reinventar a
+                    pizza — apenas respeitamos seu legado de séculos com ingredientes nobres e muita dedicação.
+                </p>
+                <p>
+                    Cada pizza sai da nossa cozinha com a mesma atenção que a primeira. É o nosso compromisso com você.
+                </p>
+                <a href="sobre.html" class="link-arrow">
+                    Conhecer Nossa História <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <!-- ── PROMO BANNER ── -->
+            <section class="promo-banner">
+                <div class="container">
+                    <div class="promo-content">
+                        <h2 class="promo-title">Terça do Frete Grátis!</h2>
+                        <p class="promo-text">Peça qualquer pizza grande ou família hoje e o frete é por nossa conta.
+                            Aproveite!</p>
+                        <div class="promo-coupon">CUPOM: <span>FRETEZERO</span></div>
+                        <a href="cardapio.html" class="btn-primary" style="margin-top: 24px;">Peça Agora</a>
+                    </div>
+                </div>
+            </section>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="footer-logo-row">
+                        <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/655154047_26729228173355407_5722860766628803973_n.png?stp=dst-png_s960x960&_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=zeHH_IEODNkQ7kNvwG19AHV&_nc_oc=AdqQL--1XezWaG5DcXYKTTNhmaHKf15iREe0xPOFqovHyw3NjcCwC1fO37KVe-f4eV5paNo3k1reg8WtC_O1XVtY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD4wHnSTJTIdVnbt9oBZfjNn5ovgElb9SHjp713Ig233Lv4g&oe=69ECF88A"
+                            alt="Bella Massa" class="footer-logo">
+                        <span class="brand-name">Bella Massa</span>
+                    </div>
+                    <p>Pizzaria artesanal com forno a lenha e massa madre. Tradição e sabor na sua mesa desde 2004.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Navegação</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="cardapio.html">Cardápio</a></li>
+                        <li><a href="sobre.html">Nossa História</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Funcionamento</h4>
+                    <p><strong style="color:#fff">Ter – Dom</strong><br>18:00 — 23:30<br><span
+                            style="color:var(--red)">Segunda: Fechado</span></p>
+                    <p style="margin-top:16px"><i class="fa-solid fa-location-dot" style="color:var(--orange)"></i> Rua
+                        Fictícia Italiana, 123 · SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Bella Massa Pizzaria. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

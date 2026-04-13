@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Bella Massa Pizzaria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR SIMPLIFICADO P/ CHECKOUT -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-inner" style="justify-content: center; position: relative;">
+                <a href="cardapio.html" style="position: absolute; left: 0; color: var(--text-muted); font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar
+                </a>
+                <a href="index.html" class="navbar-logo">
+                    <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/655154047_26729228173355407_5722860766628803973_n.png?stp=dst-png_s960x960&_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=zeHH_IEODNkQ7kNvwG19AHV&_nc_oc=AdqQL--1XezWaG5DcXYKTTNhmaHKf15iREe0xPOFqovHyw3NjcCwC1fO37KVe-f4eV5paNo3k1reg8WtC_O1XVtY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD4wHnSTJTIdVnbt9oBZfjNn5ovgElb9SHjp713Ig233Lv4g&oe=69ECF88A" alt="Logo Bella Massa" class="logo-img">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="checkout-section">
+            <div class="container" style="max-width: 1000px;">
+                <h1 class="checkout-title">Finalizar Pedido</h1>
+                <div class="checkout-divider"></div>
+                
+                <div class="checkout-grid">
+                    
+                    <!-- FORMULÁRIO -->
+                    <div>
+                        <span class="section-tag" style="margin-bottom: 24px;">✦ Dados de Entrega</span>
+                        <form id="checkout-form">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div>
+                                    <label class="form-label">Nome Completo</label>
+                                    <input type="text" id="nome" required class="form-input" placeholder="Seu nome">
+                                </div>
+                                <div>
+                                    <label class="form-label">WhatsApp</label>
+                                    <input type="text" id="telefone" required class="form-input" placeholder="(11) 90000-0000">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group" style="margin-bottom: 16px;">
+                                <label class="form-label">Endereço Completo</label>
+                                <input type="text" id="endereco" required class="form-input" placeholder="Rua, Número, Bairro, Complemento">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Forma de Pagamento (Na Entrega)</label>
+                                <div style="position: relative;">
+                                    <select id="pagamento" required class="form-select">
+                                        <option value="Pix">Pix</option>
+                                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                        <option value="Cartão de Débito">Cartão de Débito</option>
+                                        <option value="Dinheiro">Dinheiro In Kind</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;"></i>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- RESUMO DO PEDIDO -->
+                    <div>
+                        <div class="order-summary">
+                            <h2 class="summary-title"><i class="fa-solid fa-receipt"></i> Resumo do Pedido</h2>
+                            
+                            <div id="cart-items" style="max-height: 380px; overflow-y: auto; padding-right: 8px; margin-bottom: 24px;">
+                                <!-- Injetado JS -->
+                            </div>
+
+                            <div class="summary-totals">
+                                <div class="total-row">
+                                    <span>Subtotal</span>
+                                    <span id="subtotal">R$ 0,00</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Taxa de Entrega</span>
+                                    <span>R$ 10,00</span>
+                                </div>
+                                <div class="total-row grand">
+                                    <span class="total-label">Total a Pagar</span>
+                                    <span class="total-value" id="total">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <button id="btn-finalizar" class="btn-whatsapp">
+                                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Enviar Pedido
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER SIMPLES -->
+    <footer style="padding: 32px 0;">
+        <div class="container text-center">
+            <div class="footer-bottom" style="border: none; padding: 0;">&copy; 2026 Bella Massa Pizzaria. Todos os direitos reservados.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function renderCheckout() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let sub = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem; padding: 20px 0;">Seu carrinho está vazio. Adicione algumas pizzas maravilhosas lá no cardápio.</p>';
+                document.getElementById('btn-finalizar').disabled = true;
+            } else {
+                document.getElementById('btn-finalizar').disabled = false;
+                cart.forEach(item => {
+                    sub += item.price;
+                    container.innerHTML += `
+                        <div class="summary-item">
+                            <div style="flex:1">
+                                <span class="item-name">${item.name}</span>
+                                <span class="item-remove" onclick="removerDoCarrinho(${item.cartId})"><i class="fa-solid fa-trash"></i> Remover</span>
+                            </div>
+                            <span class="item-price">R$ ${item.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            document.getElementById('subtotal').innerText = `R$ ${sub.toFixed(2)}`;
+            const total = cart.length > 0 ? (sub + 10) : 0;
+            document.getElementById('total').innerText = `R$ ${total.toFixed(2)}`;
+        }
+
+        function removerDoCarrinho(id) {
+            cart = cart.filter(c => c.cartId !== id);
+            saveCart();
+            renderCheckout();
+        }
+
+        renderCheckout();
+
+        document.getElementById('btn-finalizar').addEventListener('click', () => {
+            const form = document.getElementById('checkout-form');
+            if(!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const nome = document.getElementById('nome').value;
+            const telefone = document.getElementById('telefone').value;
+            const endereco = document.getElementById('endereco').value;
+            const pagamento = document.getElementById('pagamento').value;
+
+            let mensagem = `*🍕 BELLA MASSA PIZZARIA - NOVO PEDIDO*\n\n`;
+            mensagem += `*Cliente:* ${nome}\n*Contato:* ${telefone}\n\n*🛒 PREPARAR:*\n`;
+            
+            let sub = 0;
+            cart.forEach(item => {
+                mensagem += `👉 1x ${item.name} (R$ ${item.price.toFixed(2)})\n`;
+                sub += item.price;
+            });
+
+            mensagem += `\n*Entrega:* R$ 10.00\n*TOTAL:* R$ ${(sub + 10).toFixed(2)}\n`;
+            mensagem += `\n*📍 Destino:* ${endereco}\n*💸 Pagamento:* ${pagamento} na entrega`;
+
+            const link = `https://wa.me/5511999999999?text=${encodeURIComponent(mensagem)}`;
+            
+            cart = [];
+            saveCart();
+            window.open(link, '_blank');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
