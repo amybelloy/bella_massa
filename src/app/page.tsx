@@ -105,11 +105,34 @@ export default function Home() {
       </section>
 
       {/* Promotions Banner */}
-      <section className="py-20 bg-pizzaria-red text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-pizzaria-gold">Terça do Frete Grátis!</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">Peça qualquer pizza grande ou família hoje e o frete é por nossa conta. Aproveite!</p>
-          <p className="text-2xl font-bold bg-white/10 inline-block px-6 py-3 rounded-xl border border-white/20">CUPOM: <span className="text-pizzaria-gold">FRETEZERO</span></p>
+      <section className="py-20 bg-pizzaria-red text-white relative overflow-hidden">
+        {/* Decorative background element (pizza icon placeholder) */}
+        <div className="absolute right-[-50px] top-[-20px] opacity-10 rotate-12 pointer-events-none">
+          <ShoppingBag size={300} className="text-pizzaria-gold" />
+        </div>
+
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 text-pizzaria-gold tracking-tight uppercase">
+            Terça do Frete Grátis!
+          </h2>
+          <p className="text-lg md:text-xl mb-10 max-w-2xl mx-auto text-gray-100 font-medium">
+            Peça qualquer pizza grande ou família hoje e o frete é por nossa conta. <br className="hidden md:block" /> Aproveite!
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
+            <div className="bg-black/20 backdrop-blur-sm border-2 border-dashed border-pizzaria-gold/50 px-8 py-4 rounded-xl">
+              <p className="text-xl md:text-2xl font-bold">
+                CUPOM: <span className="text-pizzaria-gold">FRETEZERO</span>
+              </p>
+            </div>
+            
+            <Link 
+              href="/cardapio"
+              className="group bg-gradient-to-r from-orange-600 to-pizzaria-red hover:from-orange-500 hover:to-red-600 text-white font-bold py-4 px-10 rounded-xl transition-all shadow-lg hover:shadow-orange-500/20 flex items-center gap-2 uppercase tracking-wide"
+            >
+              Peça Agora <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
         </div>
       </section>
 
